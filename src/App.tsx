@@ -217,7 +217,7 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer id="contactos" className="border-t border-[#2D2926]/10 pt-24 mt-24">
+    <footer id="contactos" className="border-t border-[#2D2926]/10 pt-16 mt-8">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16 mb-24">
         
         {/* Contact Info Grid */}
@@ -239,8 +239,9 @@ function Footer() {
             <div className="flex flex-col items-center md:items-start gap-4 text-[#2D2926]">
               <Phone className="w-5 h-5 opacity-50 flex-shrink-0" />
               <div className="font-serif font-light leading-relaxed text-lg">
-                <a href="tel:+351261811823" className="hover:text-[#8B2620] transition-colors">+351 261 811 823</a><br/>
-                <span className="text-sm opacity-50 font-sans tracking-wide">Chamada p/ rede fixa nacional</span>
+                <span>+351 261 811 823</span><br/>
+                <span className="text-sm opacity-50 font-sans tracking-wide">Chamada p/ rede fixa nacional</span><br />
+                <span className="text-base font-medium mt-2 block tracking-wide italic text-[#8B2620]">Temos take-away</span>
               </div>
             </div>
           </div>
@@ -251,12 +252,12 @@ function Footer() {
               <Clock className="w-5 h-5 opacity-50" />
               <div className="font-serif font-light leading-relaxed space-y-2 text-lg">
                 <div>
-                  <span className="block font-medium">Terça a Domingo</span>
-                  12:00 – 15:30<br/>
-                  19:00 – 22:30
+                  <span className="block font-medium">Sexta a Quarta</span>
+                  12:00 – 15:00<br/>
+                  19:00 – 21:30
                 </div>
                 <div className="opacity-50 text-sm mt-3 pt-3 border-t border-[#2D2926]/10 inline-block font-sans">
-                  Encerrado à Segunda-feira
+                  Encerrado à Quinta-feira
                 </div>
               </div>
             </div>
@@ -264,12 +265,12 @@ function Footer() {
         </div>
 
         {/* Map */}
-        <div className="w-full h-[350px] shadow-sm bg-[#FDFBF7] border border-[#2D2926]/10 p-2">
+        <div className="w-full max-w-4xl mx-auto h-[280px] shadow-sm bg-transparent border border-[#2D2926]/10 p-2">
           <iframe 
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3103.9554622080775!2d-9.339045224322442!3d38.93669507956488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1ed7dad11ee37f%3A0xa9507e95181b7f6c!2sJo%C3%A3o%20da%20Vila%20Velha!5e0!3m2!1spt-PT!2spt!4v1715096500000!5m2!1spt-PT!2spt" 
             width="100%" 
             height="100%" 
-            style={{ border: 0, filter: 'grayscale(0.4) opacity(0.9) contrast(1.05)' }} 
+            style={{ border: 0, filter: 'sepia(0.4) saturate(0.8) grayscale(0.5) opacity(0.9) contrast(1.1) hue-rotate(-10deg)' }} 
             allowFullScreen={false} 
             loading="lazy" 
             referrerPolicy="no-referrer-when-downgrade"
@@ -368,7 +369,7 @@ function Home() {
 
 function Reviews() {
   return (
-    <section id="avaliacoes" className="py-24 px-6 md:px-12 max-w-5xl mx-auto w-full bg-[#FDFBF7] relative">
+    <section id="avaliacoes" className="pt-24 pb-8 px-6 md:px-12 max-w-5xl mx-auto w-full bg-[#FDFBF7] relative">
       <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
         <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-4 text-[#2D2926]">Avaliações</span>
         <h2 className="text-4xl md:text-5xl font-serif font-light text-[#2D2926] mb-4">A Opinião dos Nossos Clientes</h2>
