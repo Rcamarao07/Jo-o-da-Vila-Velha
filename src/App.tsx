@@ -1,7 +1,9 @@
-import { Clock, MapPin, Phone, Menu as MenuIcon, X } from "lucide-react";
+import { Clock, MapPin, Phone, Menu as MenuIcon, X, Globe } from "lucide-react";
 import { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
+import { LanguageProvider, useLanguage } from "./LanguageContext";
+import { translations } from "./i18n";
 
 const MLink = motion.create(Link);
 
@@ -45,88 +47,8 @@ function Facebook(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-// Menu data extracted from the image
-const menuCategories = [
-  {
-    title: "Pratos de Peixe",
-    items: [
-      { name: "Ala de Maruca à Lagareiro", price: "15€" },
-      { name: "Lulinhas Fritas à Algarvia", price: "15€" },
-      { name: "Filete de Robalo à Bulhão Pato", price: "16€" },
-      { name: "Bife de Atum c/ Cebola e Alcaparras", price: "16€" },
-      { name: "Ensopado de Corvina", price: "16€" },
-      { name: "Corvina / Salmão Grelhado", price: "16€" },
-      { name: "Espetada de Lulas / Tamboril c/ Camarão", price: "16€" },
-      { name: "Massinha ou Arrozinho de Tamboril ou Corvina", price: "16€" },
-      { name: "Bacalhau à Lagareiro", price: "20€" },
-      { name: "Raia à Lagareiro", price: "16€" },
-      { name: "Polvo Cozido, Salteado ou à Lagareiro", price: "16€" },
-      { name: "Moqueca de Camarão", price: "16€" },
-      { name: "Tirinhas de Choco Frito c/ Arroz de Legumes", price: "14€" },
-    ]
-  },
-  {
-    title: "Pratos de Carne Naturais",
-    items: [
-      { name: "Pato no Forno c/ Arroz de Pato", price: "14€" },
-      { name: "Feijoada à Transmontana", price: "14€" },
-      { name: "Ensopado de Cabrito", price: "22€" },
-      { name: "Arroz de Feijão c/ Caracóis", price: "16€" },
-      { name: "Coelho à Caçador ou Arroz de Coelho", price: "14€" },
-      { name: "Chanfana de Javali", price: "14€" },
-      { name: "Peito de Pato na Chapa Flamejado", price: "16€" },
-      { name: "Arrozinho de Moelas", price: "12€" },
-      { name: "Carne de Porco à Portuguesa", price: "14€" },
-      { name: "Peito de Frango Grelhado", price: "12€" },
-      { name: "Pastel de Chaves no Forno c/ Arroz", price: "12€" }
-    ]
-  },
-  {
-    title: "Churrasco",
-    items: [
-      { name: "Costeleta de Porco Preto no Churrasco", price: "16€" },
-      { name: "Espetada de Javali", price: "16€" },
-      { name: "Secretos de Porco Ibérico", price: "16€" },
-      { name: "Fraldinha no Churrasco", price: "18€" },
-      { name: "Costeleta de Javali no Churrasco", price: "15€" },
-      { name: "Lombo de Novilho no Churrasco", price: "22€" },
-      { name: "Posta Angus à Lagareiro", price: "18€" },
-      { name: "Naco de Vitela dos Açores", price: "16€" },
-      { name: "Picanha no Churrasco", price: "18€" },
-      { name: "Tirinhas de Novilho ou Entrecosto", price: "14€" },
-      { name: "Lombinhos de Porco c/ Farinheira", price: "14€" },
-      { name: "Espetada Madeirense", price: "16€" },
-      { name: "Lombinhos de Peru c/ Queijo e Bacon", price: "14€" }
-    ]
-  }
-];
+// Translations imported from i18n
 
-const reviews = [
-  {
-    title: "Uma Experiência Memorável",
-    rating: 5,
-    text: "O Bacalhau à Lagareiro estava perfeito. Posta alta, lascas perfeitas, azeite maravilhoso e muito alho como dita a tradição. O cuidado com os detalhes faz deste restaurante uma verdadeira pérola.",
-    author: "Maria S."
-  },
-  {
-    title: "Verdadeiro Sabor Tradicional",
-    rating: 5,
-    text: "Fiquei surpreendido pela positiva. O arroz de pato estava simplesmente divino, no ponto certo de cocção. Uma carta focada nos sabores da região e com sobremesas para finalizar em beleza.",
-    author: "João M."
-  },
-  {
-    title: "Serviço formidável",
-    rating: 5,
-    text: "Serviço formidável e comida maravilhosa! Recomendo vivamente, as doses são muito bem servidas e o preço muito em conta tendo em conta a qualidade/quantidade.",
-    author: "Cliente via TripAdvisor"
-  },
-  {
-    title: "Paragem obrigatória",
-    rating: 5,
-    text: "Sempre que vamos a Mafra é paragem obrigatória. Comida caseira de excelente qualidade, o cuidado com o cliente é espetacular. A não perder!",
-    author: "Cliente via TripAdvisor"
-  }
-];
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -149,10 +71,16 @@ function ScrollToHash() {
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { language, setLanguage } = useLanguage();
+  const t = translations[language].nav;
+
+  const toggleLanguage = () => {
+    setLanguage(language === 'pt' ? 'en' : 'pt');
+  };
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-50 bg-[#FDFBF7]/95 border-b border-[#2D2926]/10 pt-4 pb-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300 backdrop-blur-sm">
+      <nav className="fixed top-0 w-full z-50 bg-[#FDFBF7]/95 border-b border-[#2D2926]/10 pt-4 pb-4 px-6 md:px-10 flex justify-between items-center transition-all duration-300 backdrop-blur-sm">
         <div className="flex flex-col">
           <MLink to="/" onClick={() => { setIsMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.9, y: 2 }} className="text-xl md:text-3xl font-serif font-light tracking-tighter text-[#2D2926] leading-none hover:text-[#8B2620] transition-colors block">
             João da Vila Velha
@@ -161,41 +89,62 @@ function Navbar() {
         
         {/* Desktop Menu */}
         <div className="hidden md:flex gap-8 text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-[#2D2926] items-center">
-          <MLink to="/menu" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">Menu</MLink>
-          <MLink to="/#avaliacoes" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">Avaliações</MLink>
-          <MLink to="/#sobre" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">Sobre</MLink>
-          <MLink to="#contactos" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">Contactos</MLink>
+          <MLink to="/menu" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">{t.menu}</MLink>
+          <MLink to="/#avaliacoes" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">{t.reviews}</MLink>
+          <MLink to="/#sobre" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">{t.about}</MLink>
+          <MLink to="#contactos" whileTap={{ scale: 0.9 }} className="hover:text-[#8B2620] transition-colors">{t.contacts}</MLink>
         </div>
-        <MLink to="#contactos" whileTap={{ scale: 0.95 }} className="hidden md:inline-flex px-6 py-2 border border-[#2D2926] text-[11px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#2D2926] hover:text-white transition-colors duration-300">
-          Reservar
-        </MLink>
+        
+        <div className="hidden md:flex items-center gap-4">
+          <button 
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 text-[11px] uppercase tracking-[0.2em] font-sans font-medium hover:text-[#8B2620] transition-colors"
+          >
+            <Globe className="w-4 h-4" />
+            {language === 'pt' ? 'EN' : 'PT'}
+          </button>
+          <MLink to="#contactos" whileTap={{ scale: 0.95 }} className="px-6 py-2 border border-[#2D2926] text-[11px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#2D2926] hover:text-white transition-colors duration-300">
+            {t.reserve}
+          </MLink>
+        </div>
 
-        {/* Mobile Hamburger Toggle */}
-        <motion.button 
-          whileTap={{ scale: 0.8 }}
-          className="md:hidden text-[#2D2926] p-2 -mr-2"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-        >
-          {isMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
-        </motion.button>
+        {/* Mobile Controls */}
+        <div className="md:hidden flex items-center gap-4">
+          <button 
+            onClick={toggleLanguage}
+            className="text-[#2D2926] flex items-center gap-1 text-[11px] font-medium"
+          >
+            <Globe className="w-4 h-4" />
+            {language === 'pt' ? 'EN' : 'PT'}
+          </button>
+          
+          {/* Mobile Hamburger Toggle */}
+          <motion.button 
+            whileTap={{ scale: 0.8 }}
+            className="text-[#2D2926] p-2 -mr-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+          </motion.button>
+        </div>
       </nav>
 
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
         <div className="fixed inset-0 z-40 bg-[#FDFBF7] pt-28 px-6 flex flex-col justify-between pb-12 md:hidden overflow-y-auto">
           <div className="flex flex-col gap-8 text-center text-xl font-serif font-light text-[#2D2926] mt-4">
-            <MLink to="/menu" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">Menu</MLink>
+            <MLink to="/menu" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">{t.menu}</MLink>
             <div className="h-px w-12 bg-[#2D2926]/10 mx-auto"></div>
-            <MLink to="/#avaliacoes" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">Avaliações</MLink>
+            <MLink to="/#avaliacoes" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">{t.reviews}</MLink>
             <div className="h-px w-12 bg-[#2D2926]/10 mx-auto"></div>
-            <MLink to="/#sobre" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">Sobre</MLink>
+            <MLink to="/#sobre" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">{t.about}</MLink>
             <div className="h-px w-12 bg-[#2D2926]/10 mx-auto"></div>
-            <MLink to="#contactos" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">Contactos</MLink>
+            <MLink to="#contactos" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="hover:text-[#8B2620] transition-colors block">{t.contacts}</MLink>
           </div>
           
           <div className="flex flex-col items-center gap-8 mt-12">
             <MLink to="#contactos" onClick={() => setIsMenuOpen(false)} whileTap={{ scale: 0.95 }} className="w-full text-center px-6 py-4 border border-[#2D2926] text-[11px] uppercase tracking-[0.2em] font-sans font-medium bg-[#2D2926] text-white transition-colors duration-300 block">
-              Reservar
+              {t.reserve}
             </MLink>
             <div className="flex flex-col items-center text-[#2D2926]/50 text-[10px] uppercase tracking-widest gap-3">
               <div className="flex gap-4">
@@ -206,7 +155,7 @@ function Navbar() {
                   <Facebook className="w-6 h-6 md:w-8 md:h-8" />
                 </motion.a>
               </div>
-              <span>Siga-nos nas redes</span>
+              <span>{t.follow}</span>
             </div>
           </div>
         </div>
@@ -216,14 +165,17 @@ function Navbar() {
 }
 
 function Footer() {
+  const { language } = useLanguage();
+  const t = translations[language].footer;
+
   return (
     <footer id="contactos" className="border-t border-[#2D2926]/10 pt-16 mt-8">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16 mb-24">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col gap-16 mb-24">
         
         {/* Contact Info Grid */}
         <div className="flex flex-col md:flex-row justify-between gap-12 md:gap-8">
           <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1">
-            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">Visite-nos</span>
+            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">{t.visit}</span>
             <div className="flex flex-col items-center md:items-start gap-4 text-[#2D2926]">
               <MapPin className="w-5 h-5 opacity-50" />
               <div className="font-serif font-light leading-relaxed text-lg">
@@ -235,29 +187,29 @@ function Footer() {
           </div>
 
           <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1">
-            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">Contactos</span>
+            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">{t.contacts}</span>
             <div className="flex flex-col items-center md:items-start gap-4 text-[#2D2926]">
               <Phone className="w-5 h-5 opacity-50 flex-shrink-0" />
               <div className="font-serif font-light leading-relaxed text-lg">
                 <span>+351 261 811 823</span><br/>
-                <span className="text-sm opacity-50 font-sans tracking-wide">Chamada p/ rede fixa nacional</span><br />
-                <span className="text-base font-medium mt-2 block tracking-wide italic text-[#8B2620]">Temos take-away</span>
+                <span className="text-sm opacity-50 font-sans tracking-wide">{t.callinfo}</span><br />
+                <span className="text-base font-medium mt-2 block tracking-wide italic text-[#8B2620]">{t.takeaway}</span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1">
-            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">Horário</span>
+            <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-6 text-[#2D2926]">{t.hours}</span>
             <div className="flex flex-col items-center md:items-start gap-4 text-[#2D2926]">
               <Clock className="w-5 h-5 opacity-50" />
               <div className="font-serif font-light leading-relaxed space-y-2 text-lg">
                 <div>
-                  <span className="block font-medium">Sexta a Quarta</span>
+                  <span className="block font-medium">{t.days}</span>
                   12:00 – 15:00<br/>
                   19:00 – 21:30
                 </div>
                 <div className="opacity-50 text-sm mt-3 pt-3 border-t border-[#2D2926]/10 inline-block font-sans">
-                  Encerrado à Quinta-feira
+                  {t.closed}
                 </div>
               </div>
             </div>
@@ -279,7 +231,7 @@ function Footer() {
         </div>
       </div>
       
-      <div className="border-t border-[#2D2926]/10 px-6 md:px-12 py-6 md:h-16 flex flex-col md:flex-row items-center justify-between text-[9px] uppercase tracking-[0.2em] font-sans opacity-50 bg-[#FDFBF7] gap-4 md:gap-0">
+      <div className="border-t border-[#2D2926]/10 px-6 md:px-10 py-6 md:h-16 flex flex-col md:flex-row items-center justify-between text-[9px] uppercase tracking-[0.2em] font-sans opacity-50 bg-[#FDFBF7] gap-4 md:gap-0">
         <span>Mafra • Portugal</span>
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-center">
           <div className="flex gap-4 -mb-2 md:mb-0">
@@ -298,9 +250,13 @@ function Footer() {
 }
 
 function Home() {
+  const { language } = useLanguage();
+  const t = translations[language].hero;
+  const tAbout = translations[language].about;
+
   return (
     <>
-      <section className="pt-40 pb-20 px-6 md:px-12 max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 items-center min-h-[90vh]">
+      <section className="pt-40 pb-20 px-6 md:px-10 max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24 items-center min-h-[90vh]">
         <div className="flex-1 space-y-8 w-full max-w-2xl text-center lg:text-left">
           <motion.h1 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
@@ -313,14 +269,14 @@ function Home() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}
             className="text-lg md:text-xl font-light font-serif leading-relaxed text-[#2D2926]/70 max-w-lg mx-auto lg:mx-0"
           >
-            Enraizado nos costumes de Mafra, oferecemos-lhe os saberes e paladares da autêntica cozinha tradicional portuguesa.
+            {t.subtitle}
           </motion.p>
           <motion.div 
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}
             className="pt-8 flex gap-6 mt-8 justify-center lg:justify-start"
           >
             <MLink whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} to="/menu" className="px-8 py-4 bg-[#2D2926] text-white text-[11px] uppercase tracking-[0.2em] font-sans font-medium hover:bg-[#8B2620] transition-colors duration-300">
-              Ver Menu
+              {t.btn}
             </MLink>
           </motion.div>
         </div>
@@ -338,25 +294,25 @@ function Home() {
         </motion.div>
       </section>
 
-      <section id="sobre" className="py-24 px-6 md:px-12 bg-[#2D2926] text-white">
+      <section id="sobre" className="py-24 px-6 md:px-10 bg-[#2D2926] text-white">
         <div className="max-w-5xl mx-auto text-center space-y-12">
           <motion.span 
             initial={{ opacity: 0 }} whileInView={{ opacity: 0.4 }} viewport={{ once: true }}
             className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 block"
           >
-            Sobre nós
+            {tAbout.label}
           </motion.span>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
             className="text-4xl md:text-6xl font-serif font-light leading-snug"
           >
-            Uma casa de memórias, onde cada refeição é uma celebração da nossa história.
+            {tAbout.title}
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.4 }}
             className="font-light font-serif text-xl md:text-2xl text-white/70 max-w-3xl mx-auto leading-relaxed"
           >
-            Desde a fundação que o nosso compromisso é para com a genuinidade dos produtos. Selecionamos carnes da melhor origem, peixe fresco da costa, e confecionamos com o amor que a nossa herança dita.
+            {tAbout.text}
           </motion.p>
         </div>
       </section>
@@ -368,15 +324,19 @@ function Home() {
 }
 
 function Reviews() {
+  const { language } = useLanguage();
+  const t = translations[language].reviews;
+  const reviewsList = translations[language].reviewsList;
+
   return (
-    <section id="avaliacoes" className="pt-24 pb-8 px-6 md:px-12 max-w-5xl mx-auto w-full bg-[#FDFBF7] relative">
+    <section id="avaliacoes" className="pt-24 pb-8 px-6 md:px-10 max-w-5xl mx-auto w-full bg-[#FDFBF7] relative">
       <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-        <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-4 text-[#2D2926]">Avaliações</span>
-        <h2 className="text-4xl md:text-5xl font-serif font-light text-[#2D2926] mb-4">A Opinião dos Nossos Clientes</h2>
+        <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-4 text-[#2D2926]">{t.label}</span>
+        <h2 className="text-4xl md:text-5xl font-serif font-light text-[#2D2926] mb-4">{t.title}</h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-        {reviews.map((review, idx) => (
+        {reviewsList.map((review, idx) => (
           <div key={idx} className="p-8 border border-[#2D2926]/10 hover:border-[#2D2926]/30 transition-colors bg-white/50 backdrop-blur-sm">
             <div className="flex gap-1 mb-6 text-[#8B2620]">
               {[...Array(review.rating)].map((_, i) => (
@@ -394,7 +354,7 @@ function Reviews() {
       
       <div className="mt-16 text-center">
         <a href="https://www.tripadvisor.pt/Restaurant_Review-g189159-d7738403-Reviews-Joao_da_Vila_Velha-Mafra_Lisbon_District_Central_Portugal.html" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border border-[#2D2926]/20 text-[11px] uppercase tracking-[0.2em] font-sans font-medium text-[#2D2926] hover:bg-[#8B2620] hover:text-white hover:border-[#8B2620] transition-all duration-300 shadow-sm">
-          Ver mais no TripAdvisor
+          {t.btn}
         </a>
       </div>
     </section>
@@ -402,11 +362,15 @@ function Reviews() {
 }
 
 function Menu() {
+  const { language } = useLanguage();
+  const t = translations[language].menuPage;
+  const menuCategories = translations[language].menuCategories;
+
   return (
-    <div className="pt-32 pb-24 px-6 md:px-12 max-w-4xl mx-auto min-h-screen">
+    <div className="pt-32 pb-24 px-6 md:px-10 max-w-4xl mx-auto min-h-screen">
       <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-        <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-4 text-[#2D2926]">Nossa Carta</span>
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#2D2926] mb-8">Sabores Tradicionais</h1>
+        <span className="font-sans text-[10px] uppercase tracking-[0.4em] opacity-40 mb-4 text-[#2D2926]">{t.label}</span>
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#2D2926] mb-8">{t.title}</h1>
         <div className="h-px w-24 bg-[#8B2620]/30 mx-auto"></div>
       </div>
 
@@ -433,18 +397,20 @@ function Menu() {
 
 export default function App() {
   return (
-    <Router>
-      <ScrollToHash />
-      <div className="min-h-screen flex flex-col bg-[#FDFBF7] selection:bg-[#8B2620] selection:text-white font-sans">
-        <Navbar />
-        <main className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <ScrollToHash />
+        <div className="min-h-screen flex flex-col bg-[#FDFBF7] selection:bg-[#8B2620] selection:text-white font-sans">
+          <Navbar />
+          <main className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/menu" element={<Menu />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </Router>
+    </LanguageProvider>
   );
 }
