@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --color-restaurant-bg: #FDFBF7;
+  --color-restaurant-primary: #2D2926;
+  --color-restaurant-accent: #8B2620;
+  --color-restaurant-border: rgba(45, 41, 38, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-restaurant-bg);
+  color: var(--color-restaurant-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+}
